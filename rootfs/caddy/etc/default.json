@@ -1,0 +1,8 @@
+{
+  "admin": {"disabled": true},
+  "apps": {"http": {"servers": {
+    "health": {"listen":["127.0.0.1:3000"],"routes":[{"handle":[{"handler":"static_response","status_code":200}]}]},
+    "demo": {"listen":[":8080"],"routes":[{"handle":[{"handler":"static_response","body":"HHF Caddy"}]}]}
+  }}},
+  "storage":{"module":"file_system","root":"/caddy/var"}
+}

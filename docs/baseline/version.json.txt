@@ -1,0 +1,24 @@
+{
+  "image": "11notes/caddy",
+  "name": "caddy",
+  "root": "/caddy",
+  "semver": {
+    "version": "2.11.9"
+  },
+  "readme": {
+    "description": "Run caddy rootless and distroless.",
+    "introduction": "Caddy is a web server written in Go, known for its simplicity and automatic HTTPS features. It acts as a powerful and flexible reverse proxy, handling various protocols like HTTP, HTTPS, WebSockets, gRPC, and FastCGI.",
+    "built": {
+      "caddy": "https://github.com/caddyserver/caddy"
+    },
+    "distroless": {
+      "layers": [
+        "11notes/distroless",
+        "11notes/distroless:localhealth"
+      ]
+    },
+    "comparison": {
+      "image": "caddy"
+    }
+  }
+}
