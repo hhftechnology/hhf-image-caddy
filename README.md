@@ -12,9 +12,9 @@ Reviewed recipe: [`5fabe5be5f8ed22a918dae5c59b9ae8a4f3db866`](https://github.com
 
 ## Provenance and license
 
-- Official source: <https://github.com/caddyserver/caddy>
+- Upstream source repository: <https://github.com/caddyserver/caddy>
 - Source revision: `0d98caea58f794f88e709b1bef2880996a471bca`
-- Source digest: `sha256:7b8de20699ec38a43c97d70dd5347ed8e19d3db96d0c9d76ded020f018cb6e5e`
+- Source archive digest: `sha256:7b8de20699ec38a43c97d70dd5347ed8e19d3db96d0c9d76ded020f018cb6e5e`
 - Build foundation: source\-built
 - License and redistribution: Recipe MIT; Caddy Apache\-2\.0\. Retain LICENSE, PROVENANCE\.md and bundled NOTICE; complete dependency notice review before publication\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,10 +27,14 @@ Reviewed recipe: [`5fabe5be5f8ed22a918dae5c59b9ae8a4f3db866`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-caddy-reviewed 5fabe5be5f8ed22a918dae5c59b9ae8a4f3db866
+```
 
 **default:** this variant requires reviewed dependency inputs.
-See the [native pilot procedure](https://github.com/hhftechnology/hhf-image-factory/blob/main/docs/NATIVE-PILOT.md) and recipe provenance for exact dependency construction. Do not fill missing build arguments with moving tags.
+Use the reviewed worktree and see the [native pilot procedure](https://github.com/hhftechnology/hhf-image-factory/blob/main/docs/NATIVE-PILOT.md) and recipe provenance for exact dependency construction. Do not fill missing build arguments with moving tags.
 
 ## Verification evidence
 
@@ -71,6 +75,7 @@ This example reflects the reviewed test settings, not production acceptance.
 **Runtime coverage:** Both hosted native smoke receipts used read\-only root and writable /caddy/backup; default demo response and health validated internally\. Host loopback mapping and Compose invocation not separately tested\.
 
 ```sh
+# Run from this documentation checkout, not the detached worktree.
 docker compose up -d --no-build
 docker compose ps
 ```
